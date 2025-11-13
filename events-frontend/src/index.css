@@ -1,0 +1,256 @@
+/* index.css - responsive layout + styles */
+
+:root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --border: #e6e7ea;
+    --accent: #0ea5e9;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container */
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* Header */
+.header h1 {
+    margin: 0 0 20px 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* collapse to single column on small screens */
+@media (max-width: 920px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card style */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+/* Form */
+.form-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.field {
+    margin-bottom: 12px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--muted);
+}
+
+.input,
+.textarea,
+.file-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.textarea {
+    min-height: 72px;
+    resize: vertical;
+}
+
+.form-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #111827;
+}
+
+/* Events list header */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.small-muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Table view (desktop & tablet) */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.events-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.events-table thead th {
+    text-align: left;
+    padding: 10px;
+    font-size: 13px;
+    color: #111827;
+    border-bottom: 1px solid var(--border);
+}
+
+.events-table tbody tr {
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.events-table td {
+    padding: 10px;
+    vertical-align: middle;
+    font-size: 14px;
+    color: #111827;
+}
+
+.img-thumb {
+    width: 90px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+/* small-screen card rows (mobile) */
+.card-row {
+    display: none;
+}
+
+/* Responsive behaviour: show cards on small screens and hide table rows */
+@media (max-width: 720px) {
+    .events-table {
+        display: none;
+    }
+
+    .card-row {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .card-row .card {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .card-row .card .img {
+        min-width: 92px;
+        max-width: 92px;
+        height: 66px;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .card-row .card .img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .card-row .card .meta {
+        flex: 1;
+    }
+
+    .card-row .card .meta .title {
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .card-row .card .meta .desc {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .card-row .card .meta .meta-row {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13px;
+    }
+}
+
+/* Checkbox cell compact */
+.checkbox-cell {
+    width: 34px;
+    text-align: center;
+}
+
+/* tiny helpers */
+.row-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.count-badge {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.no-data {
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+}
